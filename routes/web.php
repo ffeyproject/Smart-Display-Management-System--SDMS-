@@ -9,9 +9,9 @@ Route::get('/player', [SignagePlayerController::class, 'index'])->name('player.i
 Route::get('/api/v1/player/config', [SignagePlayerController::class, 'getConfig'])->name('api.player.config');
 Route::post('/api/v1/player/register', [SignagePlayerController::class, 'registerDevice'])->name('api.player.register');
 
-// Redirect root to dashboard/login
+// Redirect root to admin login
 Route::get('/', function () {
-    return redirect()->route('admin.dashboard');
+    return redirect()->route('admin.login');
 });
 
 // Admin Authentication Routes
