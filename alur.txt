@@ -1,0 +1,388 @@
+                    ADMIN WEB
+                 (Laravel 12 Backend menggunakan html dan css)
+                         │
+        ┌────────────────┼─────────────────┐
+        │                │                 │
+     Media          Product          QR Management
+        │                │                 │
+        └────────────────┼─────────────────┘
+                         │
+                  PostgreSQL Database
+                         │
+              Laravel Reverb (Realtime)
+                         │
+               REST API + WebSocket
+                         │
+        ┌────────────────┼─────────────────┐
+        │                │                 │
+    Android TV      Smart TV         Web Browser
+                         │
+                 Digital Signage Player
+
+
+Smart Display Management System (SDMS)
+Alur Sistem
+1. Admin login -> Dashboard
+2. Kelola Media, Produk, QR, Playlist, Layout.
+3. TV membuka player otomatis.
+4. Player registrasi device.
+5. Ambil layout, playlist, produk, QR, running text.
+6. Render konten dan update realtime via Laravel Reverb.
+
+2. Alur Sistem
+A. Login Admin
+Admin
+
+↓
+
+Login
+
+↓
+
+Validasi
+
+↓
+
+Dashboard
+
+↓
+
+Kelola Seluruh Konten
+B. Upload Video
+Admin
+
+↓
+
+Media
+
+↓
+
+Upload Video
+
+↓
+
+Validasi Format
+
+↓
+
+Generate Thumbnail
+
+↓
+
+Simpan File
+
+↓
+
+Database
+
+↓
+
+Broadcast Reverb
+
+↓
+
+TV Update Otomatis
+C. Tambah Produk
+Admin
+
+↓
+
+Product
+
+↓
+
+Tambah Produk
+
+↓
+
+Upload Foto
+
+↓
+
+Kategori
+
+↓
+
+Harga
+
+↓
+
+Simpan
+
+↓
+
+TV Refresh
+D. Tambah QR Code
+Admin
+
+↓
+
+QR Manager
+
+↓
+
+Pilih Jenis
+
+↓
+
+Generate QR
+
+↓
+
+Database
+
+↓
+
+TV Refresh
+
+Jenis QR:
+
+WiFi
+WhatsApp
+Website
+Instagram
+Facebook
+TikTok
+Google Maps
+PDF Menu
+Payment
+Custom Link
+E. Playlist
+Media
+
+↓
+
+Tambah Playlist
+
+↓
+
+Pilih Video
+
+↓
+
+Pilih Image
+
+↓
+
+Urutkan
+
+↓
+
+Simpan
+
+↓
+
+Assign ke TV
+F. TV Menyala
+TV ON
+
+↓
+
+Auto Open Browser
+
+↓
+
+https://display.company.com/player
+
+↓
+
+Registrasi Device
+
+↓
+
+Ambil Playlist
+
+↓
+
+Play
+
+↓
+
+Loop
+
+↓
+
+Realtime Update
+3. Modul Sistem
+Dashboard
+
+Media
+
+Playlist
+
+Layout
+
+Product
+
+QR Code
+
+Running Text
+
+Device TV
+
+Schedule
+
+User
+
+Report
+
+Setting
+4. ERD Sederhana
+Users
+│
+├── Roles
+│
+├── Permissions
+
+Devices
+│
+├── Device Groups
+│
+├── Layout
+│
+└── Playlist
+
+Playlist
+│
+└── Playlist Items
+        │
+        └── Media
+
+Products
+│
+└── Categories
+
+QR Codes
+
+Running Text
+
+Schedules
+
+Modul
+•	Dashboard
+•	Media
+•	Playlist
+•	Layout
+•	Product
+•	QR Code
+•	Running Text
+•	Device
+•	Schedule
+•	User
+•	Report
+•	Setting
+Rancangan Database
+users
+•	id
+•	name
+•	email
+•	password
+•	role_id
+•	status
+•	last_login
+roles
+•	id
+•	name
+•	description
+devices
+•	id
+•	device_group_id
+•	layout_id
+•	playlist_id
+•	device_name
+•	device_code
+•	ip_address
+•	status
+•	last_online
+device_groups
+•	id
+•	name
+•	description
+media
+•	id
+•	title
+•	type
+•	file_path
+•	thumbnail
+•	duration
+•	status
+playlists
+•	id
+•	name
+•	description
+•	loop
+•	status
+playlist_items
+•	id
+•	playlist_id
+•	media_id
+•	sequence
+•	duration
+layouts
+•	id
+•	name
+•	json_layout
+•	background
+•	status
+product_categories
+•	id
+•	name
+•	icon
+•	status
+products
+•	id
+•	category_id
+•	name
+•	code
+•	description
+•	price
+•	discount
+•	stock
+•	photo
+•	status
+product_images
+•	id
+•	product_id
+•	image
+•	sort
+qr_codes
+•	id
+•	title
+•	type
+•	content
+•	image
+•	status
+running_texts
+•	id
+•	title
+•	content
+•	speed
+•	font_size
+•	font_color
+•	background_color
+•	status
+schedules
+•	id
+•	device_group_id
+•	playlist_id
+•	layout_id
+•	start_date
+•	end_date
+•	start_time
+•	end_time
+•	repeat_day
+•	priority
+•	status
+device_logs
+•	id
+•	device_id
+•	event
+•	description
+•	created_at
+settings
+•	id
+•	key
+•	value
+•	group
+Relasi
+Roles->Users; DeviceGroups->Devices; Layouts->Devices; Playlists->PlaylistItems->Media; Categories->Products->ProductImages; Devices->DeviceLogs.
